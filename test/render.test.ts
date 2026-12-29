@@ -117,9 +117,9 @@ test("footer shows the brand mark when provided, on every page", () => {
   assert.ok(!renderHome(projects, options).includes("footer-mark"), "no mark markup without a mark");
 });
 
-test("head links the SVG favicon, a PNG fallback and the touch icon, all versioned", () => {
+test("head links both favicons and the touch icon, all versioned", () => {
   const html = renderHome(projects, { ...options, assetVersion: "abc12345" });
-  assert.ok(html.includes('<link rel="icon" href="/favicon.svg?v=abc12345" type="image/svg+xml">'));
+  assert.ok(html.includes('<link rel="icon" href="/favicon-192.png?v=abc12345" type="image/png" sizes="192x192">'));
   assert.ok(html.includes('<link rel="icon" href="/favicon-32.png?v=abc12345" type="image/png" sizes="32x32">'));
   assert.ok(html.includes('<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=abc12345">'));
 });
@@ -147,6 +147,15 @@ test("fonts are self-hosted and the share image is absolute and versioned", () =
   assert.ok(html.includes('<link rel="preload" href="/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>'));
   assert.ok(html.includes('<meta property="og:image" content="https://bazy.co.il/og.png?v=abc12345">'));
   assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'));
+});
+
+test("Bazy appears in the hero, the about block and the 404 page, from files that exist", () => {
+  const pages = [renderHome(projects, options), renderNotFound(options)].join("");
+  const files = [...pages.matchAll(/src="(\/brand\/[^"]+)"/g)].map((m) => m[1]!);
+  assert.deepEqual(files, ["/brand/bazy.webp", "/brand/bazy-flying.webp", "/brand/bazy-confused.webp"]);
+  for (const file of files) {
+    assert.ok(existsSync(fileURLToPath(new URL(`../public${file}`, import.meta.url))), `missing ${file}`);
+  }
 });
 
 test("404 page links back home", () => {

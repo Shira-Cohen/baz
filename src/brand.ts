@@ -1,9 +1,5 @@
 /**
- * The BAZ mark: a perched falcon (בז), single colour via `currentColor`.
- * Source file: public/brand/falcon.svg (also the basis of public/favicon.svg
- * and the PNG icons). Bundled as text by the `rules` entry in wrangler.jsonc
- * and inlined into the footer.
+ * The BAZ mark: the head of Bazy, the brand character, as a small seal in the
+ * footer. The same picture is the favicon and the touch icon.
  */
-import falcon from "../public/brand/falcon.svg";
-
-export const brandMark: string = falcon;
+export const brandMark = '<img src="/favicon-192.png" width="28" height="28" loading="lazy" decoding="async" alt="">';

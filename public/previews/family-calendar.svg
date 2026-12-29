@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" class="pv pv-cal" aria-hidden="true" focusable="false">
   <defs>
     <pattern id="pv-cal-grid" x="88" y="186" width="33" height="28" patternUnits="userSpaceOnUse">
-      <rect width="26" height="22" rx="3" fill="#f4f7f9" stroke="#e1e8ee"/>
+      <rect width="26" height="22" rx="3" fill="#f8f3ed" stroke="#e6dcd1"/>
     </pattern>
   </defs>
-  <rect width="400" height="300" fill="#e7eef4"/>
-  <rect x="72" y="30" width="256" height="300" rx="6" fill="#ffffff" stroke="#d9e1e7"/>
+  <rect width="400" height="300" fill="#d3dbe3"/>
+  <rect x="72" y="30" width="256" height="300" rx="6" fill="#ffffff" stroke="#c3cdd6"/>
   <g class="pv-cal-photo">
-    <rect x="88" y="46" width="224" height="98" rx="4" fill="#c7d6e2"/>
-    <circle class="pv-cal-sun" cx="272" cy="78" r="13" fill="#f6ece0"/>
-    <path d="M88 144v-18l60-30 44 22 40-16 80 34v8z" fill="#9db4c6"/>
-    <g fill="#5f7d95">
+    <rect x="88" y="46" width="224" height="98" rx="4" fill="#d0d8e0"/>
+    <circle class="pv-cal-sun" cx="272" cy="78" r="13" fill="#f8b756"/>
+    <path d="M88 144v-18l60-30 44 22 40-16 80 34v8z" fill="#a5b3c1"/>
+    <g fill="#75889c">
       <circle cx="168" cy="96" r="9"/>
       <path d="M152 144v-18a16 16 0 0 1 32 0v18z"/>
       <circle cx="199" cy="112" r="6.5"/>
@@ -19,7 +19,7 @@
       <path d="M214 144v-18a16 16 0 0 1 32 0v18z"/>
     </g>
   </g>
-  <rect x="160" y="158" width="80" height="8" rx="4" fill="#4f6f8c"/>
+  <rect x="160" y="158" width="80" height="8" rx="4" fill="#566a7f"/>
   <g fill="#c9d3db">
     <rect x="94" y="176" width="14" height="4" rx="2"/>
     <rect x="127" y="176" width="14" height="4" rx="2"/>
@@ -30,11 +30,11 @@
     <rect x="292" y="176" width="14" height="4" rx="2"/>
   </g>
   <rect x="88" y="186" width="224" height="140" fill="url(#pv-cal-grid)"/>
-  <rect class="pv-cal-today" x="187" y="214" width="26" height="22" rx="3" fill="#4f6f8c"/>
-  <rect x="253" y="242" width="26" height="22" rx="3" fill="#dbe5ec"/>
-  <rect x="258" y="200" width="16" height="3" rx="1.5" fill="#9db4c6"/>
-  <rect x="258" y="256" width="16" height="3" rx="1.5" fill="#4f6f8c"/>
-  <rect x="126" y="284" width="16" height="3" rx="1.5" fill="#9db4c6"/>
-  <circle class="pv-cal-dot" cx="134" cy="253" r="3" fill="#c4663d"/>
-  <circle class="pv-cal-dot" cx="299" cy="197" r="3" fill="#c4663d"/>
+  <rect class="pv-cal-today" x="187" y="214" width="26" height="22" rx="3" fill="#566a7f"/>
+  <rect x="253" y="242" width="26" height="22" rx="3" fill="#dde3e9"/>
+  <rect x="258" y="200" width="16" height="3" rx="1.5" fill="#a5b3c1"/>
+  <rect x="258" y="256" width="16" height="3" rx="1.5" fill="#566a7f"/>
+  <rect x="126" y="284" width="16" height="3" rx="1.5" fill="#a5b3c1"/>
+  <circle class="pv-cal-dot" cx="134" cy="253" r="3" fill="#91302d"/>
+  <circle class="pv-cal-dot" cx="299" cy="197" r="3" fill="#91302d"/>
 </svg>

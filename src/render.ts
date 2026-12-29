@@ -23,7 +23,7 @@ export interface RenderOptions {
    * as a cache-buster so a new deploy never pairs new HTML with stale CSS.
    */
   assetVersion?: string;
-  /** Inline SVG of the brand mark (fill="currentColor"), shown in the footer when provided. */
+  /** First-party markup of the brand mark (Bazy's head), shown in the footer when provided. */
   brandMark?: string;
 }
 
@@ -44,6 +44,10 @@ const ABOUT_SUB = "פשוט לשימוש, נוח, ועם מחשבה על הפר�
 /** Self-hosted Heebo (variable weight, OFL) — one file per script, preloaded for the first paint. */
 const FONT_FILES = ["/fonts/heebo-hebrew.woff2", "/fonts/heebo-latin.woff2"];
 const OG_IMAGE_PATH = "/og.png";
+/** Intrinsic sizes of the Bazy drawings, so the layout never jumps while they load. */
+const [BAZY_W, BAZY_H] = [560, 960];
+const [FLY_W, FLY_H] = [400, 403];
+const [CONF_W, CONF_H] = [326, 424];
 
 export function escapeHtml(value: string): string {
   return value
@@ -114,9 +118,9 @@ function renderHead(
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escapeHtml(title)}">
 <meta name="twitter:description" content="${escapeHtml(description)}">
-<meta name="theme-color" content="#FAFAF7">${preloads}
-<link rel="icon" href="${escapeHtml(versioned("/favicon.svg", assetVersion))}" type="image/svg+xml">
+<meta name="theme-color" content="#F6EEE6">${preloads}
 <link rel="icon" href="${escapeHtml(versioned("/favicon-32.png", assetVersion))}" type="image/png" sizes="32x32">
+<link rel="icon" href="${escapeHtml(versioned("/favicon-192.png", assetVersion))}" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="${escapeHtml(versioned("/apple-touch-icon.png", assetVersion))}">
 <link rel="stylesheet" href="${escapeHtml(stylesheetHref(assetVersion))}">${extra}
 </head>`;
@@ -131,7 +135,7 @@ function renderHeader(): string {
 }
 
 function renderFooter(options: RenderOptions): string {
-  // First-party SVG from this repo (src/brand.ts), inlined verbatim.
+  // First-party markup from this repo (src/brand.ts), inlined verbatim.
   const mark = options.brandMark
     ? `<span class="footer-mark" aria-hidden="true">${options.brandMark}</span>`
     : "";
@@ -192,16 +196,34 @@ ${body}
 `;
 }
 
-/** The hero: unchanged across every round of design work — the one thing kept fixed on purpose. */
-function renderHeroSection(): string {
+/**
+ * One of the Bazy drawings in `public/brand/`. Decorative (empty alt): the text
+ * next to it always says everything the page needs to say.
+ */
+function renderBazy(
+  file: string,
+  className: string,
+  width: number,
+  height: number,
+  assetVersion: string | undefined,
+  loading: "eager" | "lazy" = "lazy",
+): string {
+  return `<img class="${className}" src="${escapeHtml(versioned(`/brand/${file}`, assetVersion))}" width="${width}" height="${height}" loading="${loading}" decoding="async" alt="">`;
+}
+
+/** The hero: the title on the start side, Bazy standing on the ink line that closes the section. */
+function renderHeroSection(assetVersion: string | undefined): string {
   return `<section class="hero container">
+<div class="hero-text">
 <h1 class="hero-title">${HERO_TITLE}<span class="accent">.</span></h1>
 <p class="hero-intro">${HERO_INTRO}</p>
+</div>
+${renderBazy("bazy.webp", "hero-bazy", BAZY_W, BAZY_H, assetVersion, "eager")}
 </section>`;
 }
 
 /** "What is BAZ": an asymmetric two-column editorial block — the question sits in its own narrow column, the answer in the main one. Sits between the project grid and the footer. */
-function renderAboutSection(): string {
+function renderAboutSection(assetVersion: string | undefined): string {
   return `<section class="about container" aria-labelledby="about-title">
 <div class="about-grid">
 <h2 id="about-title" class="about-label">מה זה<br>${brandSpan()}?</h2>
@@ -209,6 +231,7 @@ function renderAboutSection(): string {
 <p class="about-text">${escapeHtml(ABOUT_TEXT)}</p>
 <p class="about-sub">${escapeHtml(ABOUT_SUB)}</p>
 </div>
+${renderBazy("bazy-flying.webp", "about-bazy", FLY_W, FLY_H, assetVersion)}
 </div>
 </section>`;
 }
@@ -266,9 +289,9 @@ export function renderHome(projects: readonly Project[], options: RenderOptions)
 
   const body = `${renderHeader()}
 <main>
-${renderHeroSection()}
+${renderHeroSection(options.assetVersion)}
 ${renderProjectsSection(projects, options.inlinePreviews)}
-${renderAboutSection()}
+${renderAboutSection(options.assetVersion)}
 </main>
 ${renderFooter(options)}`;
 
@@ -380,9 +403,12 @@ ${renderFooter(options)}`;
 export function renderNotFound(options: RenderOptions): string {
   const body = `${renderHeader()}
 <main class="container notfound">
+<div class="notfound-text">
 <p class="notfound-code"><span dir="ltr">404</span></p>
 <h1 class="notfound-title">${NOT_FOUND_TITLE}</h1>
 <a class="card-cta" href="/"><span>${NOT_FOUND_CTA}</span><span class="card-cta-arrow" aria-hidden="true">←</span></a>
+</div>
+${renderBazy("bazy-confused.webp", "notfound-bazy", CONF_W, CONF_H, options.assetVersion, "eager")}
 </main>
 ${renderFooter(options)}`;
 

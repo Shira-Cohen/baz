@@ -18,17 +18,21 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* BAZ — design tokens */
+/* BAZ — design tokens, taken from Bazy: ink, warm cream, bow-tie burgundy,
+   smoky-blue feathers, mustard beak. */
 :root {
-  --bg: #fafaf7;
-  --surface: #ffffff;
-  --ink: #141414;
-  --muted: #646c75;
-  --faint: #6c747b;
-  --line: #e7e5e0;
-  --accent: #c4663d;
-  /* Same terracotta, one step deeper, for small text (4.5:1 on the cream). */
-  --accent-text: #b0562e;
+  --bg: #f6eee6;
+  --surface: #fffaf4;
+  --ink: #131110;
+  --muted: #5a534c;
+  --faint: #6a625a;
+  --line: #dfd2c4;
+  --accent: #91302d;
+  --accent-text: #91302d;
+  --blue: #75889c;
+  --mustard: #f8b756;
+  /* Slightly uneven corners, so frames look drawn by hand. */
+  --hand: 16px 10px 18px 9px / 10px 17px 9px 15px;
   --font: "Heebo", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
   --container: 1120px;
   --pad: clamp(20px, 5vw, 48px);
@@ -98,10 +102,6 @@ a:focus-visible {
 }
 
 /* Header */
-.site-header {
-  border-bottom: 1px solid var(--line);
-}
-
 .header-inner {
   display: flex;
   align-items: center;
@@ -109,23 +109,41 @@ a:focus-visible {
 }
 
 .wordmark {
-  font-weight: 700;
-  font-size: 1.2rem;
+  font-weight: 900;
+  font-size: 1.45rem;
   letter-spacing: 0.08em;
   line-height: 1;
 }
 
 /* Hero */
 .hero {
-  padding-block: clamp(44px, 8vh, 96px) clamp(32px, 5vh, 64px);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: clamp(12px, 4vw, 64px);
+  padding-block: clamp(8px, 2vh, 24px) 0;
+}
+
+/* Bazy stands on the ink line under the hero: his toes overlap it a little. */
+.hero-bazy {
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  display: block;
+  width: auto;
+  height: clamp(230px, 38vw, 470px);
+  margin-bottom: -10px;
+  margin-inline-end: clamp(0px, 5vw, 72px);
+  transform-origin: 50% 100%;
 }
 
 .hero-title {
   margin: 0;
   max-width: 18ch;
-  font-size: clamp(1.9rem, 4.2vw, 3.2rem);
-  font-weight: 300;
-  line-height: 1.15;
+  font-size: clamp(2.1rem, 6vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
@@ -137,7 +155,7 @@ a:focus-visible {
   margin: 16px 0 0;
   max-width: 44ch;
   color: var(--muted);
-  font-size: clamp(1rem, 1.25vw, 1.1rem);
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
   text-wrap: pretty;
 }
 
@@ -150,9 +168,9 @@ a:focus-visible {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  padding-top: 18px;
-  margin-bottom: 36px;
-  border-top: 1px solid var(--line);
+  padding-top: 30px;
+  margin-bottom: 32px;
+  background: url("/brand/ink-line.svg") top / 100% 8px no-repeat;
 }
 
 .section-title {
@@ -160,17 +178,18 @@ a:focus-visible {
   align-items: center;
   gap: 10px;
   margin: 0;
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--muted);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink);
 }
 
+/* Bazy's bow tie as the section marker */
 .section-title::before {
   content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 2px;
-  background: var(--accent);
+  width: 30px;
+  height: 20px;
+  background: url("/brand/bowtie.svg") center / contain no-repeat;
+  transform: rotate(-6deg);
 }
 
 .section-count {
@@ -268,13 +287,10 @@ a:focus-visible {
   display: block;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: 8px;
+  border: 2px solid var(--ink);
+  border-radius: var(--hand);
   background: var(--surface);
   transition: box-shadow var(--move);
-}
-
-.card-preview:not(.card-preview-inline) {
-  border: 1px solid var(--line);
 }
 
 .card-preview img,
@@ -293,9 +309,7 @@ a:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
+  margin-top: 16px;
 }
 
 .card-meta {
@@ -314,8 +328,8 @@ a:focus-visible {
 
 .card-title {
   margin: 2px 0 0;
-  font-size: 1.4rem;
-  font-weight: 500;
+  font-size: 1.5rem;
+  font-weight: 700;
   line-height: 1.3;
   transition: color var(--ease);
 }
@@ -492,7 +506,7 @@ a:focus-visible {
   }
 
   a.card:hover .card-preview {
-    box-shadow: 0 14px 32px -20px rgba(20, 20, 20, 0.35);
+    box-shadow: -5px 6px 0 var(--blue);
   }
 
   a.card:hover .card-preview svg {
@@ -539,6 +553,19 @@ a:focus-visible {
   }
 }
 
+/* He gets there a moment after everyone else, leaning in. */
+@keyframes bazy-arrives {
+  from {
+    opacity: 0;
+    transform: translateX(-36px) rotate(-5deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @keyframes fade {
   from {
     opacity: 0;
@@ -551,6 +578,10 @@ a:focus-visible {
 
 .hero-title {
   animation: rise 700ms var(--ease-out) both;
+}
+
+.hero-bazy {
+  animation: bazy-arrives 800ms var(--ease-out) 200ms both;
 }
 
 .hero-title .accent {
@@ -619,7 +650,19 @@ a:focus-visible {
 
 /* Not found */
 .notfound {
-  padding-block: clamp(64px, 18vh, 200px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding-block: clamp(40px, 10vh, 120px);
+}
+
+.notfound-bazy {
+  display: block;
+  width: min(300px, 70vw);
+  height: auto;
+  border-bottom: 3px solid var(--ink);
 }
 
 .notfound-code {
@@ -631,8 +674,8 @@ a:focus-visible {
 
 .notfound-title {
   margin: 0 0 24px;
-  font-size: clamp(1.75rem, 4vw, 2.75rem);
-  font-weight: 300;
+  font-size: clamp(1.9rem, 5vw, 3.4rem);
+  font-weight: 800;
   line-height: 1.2;
 }
 
@@ -656,16 +699,15 @@ a:focus-visible {
   gap: 8px;
 }
 
-/* The falcon, as a small seal after the credit */
+/* Bazy, as a small seal after the credit */
 .footer-mark {
   display: inline-block;
-  width: 14px;
-  height: 14px;
-  color: var(--muted);
+  width: 28px;
+  height: 28px;
   line-height: 0;
 }
 
-.footer-mark svg {
+.footer-mark img {
   display: block;
   width: 100%;
   height: 100%;
@@ -674,8 +716,8 @@ a:focus-visible {
 /* "What is BAZ": an asymmetric two-column editorial block between the
    project grid and the footer. Chosen from three candidates reviewed live. */
 .about {
-  padding-block: clamp(48px, 10vh, 96px);
-  border-top: 1px solid var(--line);
+  padding-block: clamp(40px, 8vh, 80px);
+  background: url("/brand/ink-line.svg") top / calc(100% - 2 * var(--pad)) 8px no-repeat;
 }
 
 .about-grid {
@@ -686,17 +728,24 @@ a:focus-visible {
 
 @media (min-width: 720px) {
   .about-grid {
-    grid-template-columns: minmax(180px, 280px) 1fr;
+    grid-template-columns: auto 1fr auto;
     gap: 48px;
-    align-items: start;
+    align-items: center;
   }
+}
+
+.about-bazy {
+  display: block;
+  width: clamp(200px, 26vw, 300px);
+  height: auto;
+  justify-self: end;
 }
 
 .about-label {
   margin: 0;
-  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
-  font-weight: 300;
-  line-height: 1.25;
+  font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1.1;
   color: var(--ink);
 }
 
@@ -770,8 +819,8 @@ a:focus-visible {
 
 .product-title {
   margin: 10px 0 0;
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 300;
+  font-size: clamp(1.9rem, 4.6vw, 3.1rem);
+  font-weight: 800;
   line-height: 1.2;
 }
 
@@ -790,9 +839,10 @@ a:focus-visible {
   gap: 8px;
   margin-top: 28px;
   padding: 13px 26px;
-  border-radius: 8px;
-  background: var(--ink);
-  color: var(--bg);
+  border: 2px solid var(--ink);
+  border-radius: var(--hand);
+  background: var(--accent);
+  color: #fffaf4;
   font-size: 1rem;
   font-weight: 500;
   transition: transform var(--move), box-shadow var(--move);
@@ -805,7 +855,7 @@ a:focus-visible {
 @media (hover: hover) {
   .product-cta:hover {
     transform: translateY(-2px);
-    box-shadow: 0 14px 32px -20px rgba(20, 20, 20, 0.45);
+    box-shadow: -4px 5px 0 var(--ink);
   }
 
   .product-cta:hover .card-cta-arrow {
@@ -823,8 +873,8 @@ a:focus-visible {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 10px;
-  border: 1px solid var(--line);
+  border-radius: var(--hand);
+  border: 2px solid var(--ink);
   background: var(--surface);
 }
 
@@ -841,7 +891,7 @@ a:focus-visible {
   }
 
   .hero {
-    padding-block: 44px 32px;
+    padding-block: 12px 0;
   }
 
   .card-title {
@@ -874,6 +924,7 @@ a:focus-visible {
 
   .hero-title,
   .hero-intro,
+  .hero-bazy,
   .section-head,
   .project,
   .about {
