@@ -131,7 +131,8 @@ export const projects: Project[] = [
 | `src/render.ts` | מייצר את ה-HTML של הדף מתוך הרשימה. פונקציות טהורות, נבדקות ב-`npm test`. כל מחרוזת עוברת escaping. |
 | `src/index.ts` | ה-Worker: מגיש את `/`, מפנה `www` ל-apex, מחזיר 404 לכל נתיב אחר, ומוסיף security headers (CSP, HSTS, Permissions-Policy ועוד). |
 | `src/brand.ts` | סימן המותג (הראש של באזי) לשימוש בפוטר. |
-| `public/brand/` | באזי, דמות המותג: `bazy.webp` (ראש הדף), `bazy-flying.webp` ("מה זה BAZ?"), `bazy-confused.webp` (404), וגם קו הדיו והפפיון (SVG). הציורים נגזרו מערכת המותג Bazy Brand 1.0, שנשמרת מחוץ ל-repo. |
+| `public/brand/` | באזי, דמות המותג: `bazy.webp` (ראש הדף), `bazy-flying.webp` ("מה זה BAZ?"), `bazy-confused.webp` (404), וגם קו הדיו והפפיון (SVG). הציורים נגזרו מערכת המותג Bazy Brand 1.0. |
+| `brand/` | המיתוג לשימוש אתרים אחרים: מדריך (`README.md`) ומשתני עיצוב (`tokens.css`). ערכת המקור יושבת ב-`brand/bazy-brand/`, מקומית בלבד. |
 | `public/favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` | הראש של באזי כסמל האתר. `favicon-192.png` משמש גם בפוטר. |
 | `public/fonts/` | Heebo מתארח באתר עצמו: פונט משתנה (100–900), קובץ לעברית וקובץ ללטינית, רישיון OFL מצורף. אין תלות ב-Google Fonts. |
 | `public/og.png` | תמונת השיתוף (1200×630) שמופיעה כשמשתפים קישור בוואטסאפ או ברשתות. תמונה סטטית; אם הכותרת משתנה, כדאי לעדכן גם אותה. |

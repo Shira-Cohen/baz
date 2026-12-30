@@ -1,0 +1,17 @@
+/* Bazy design tokens for every BAZ site. Source of truth: C:\me\baz\brand.
+   Copy into the site; do not edit the copy. Kept equal to public/styles.css
+   by test/brand.test.ts. */
+:root {
+  --bg: #f6eee6;
+  --surface: #fffaf4;
+  --ink: #131110;
+  --muted: #5a534c;
+  --faint: #6a625a;
+  --line: #dfd2c4;
+  --accent: #91302d;
+  --accent-text: #91302d;
+  --blue: #75889c;
+  --mustard: #f8b756;
+  --hand: 16px 10px 18px 9px / 10px 17px 9px 15px;
+  --font: "Heebo", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
